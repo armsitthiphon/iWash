@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Row 1: Booking ID + Status chip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:id="@+id/tv_booking_id"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Booking #1"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/black"/>
+
+            <TextView
+                android:id="@+id/tv_booking_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="รอดำเนินการ"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:background="@drawable/shape_badge_orange"/>
+        </LinearLayout>
+
+        <!-- Row 2: Date and Time -->
+        <TextView
+            android:id="@+id/tv_booking_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="01/01/2024 09:00"
+            android:textSize="13sp"
+            android:textColor="#FF666666"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Row 3: Assigned Employee -->
+        <TextView
+            android:id="@+id/tv_assigned_employee"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="พนักงาน: ยังไม่ได้มอบหมาย"
+            android:textSize="13sp"
+            android:textColor="#FF888888"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#FFEEEEEE"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Employee selection button -->
+        <Button
+            android:id="@+id/btn_assign_employee"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:text="เลือกพนักงาน"
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp"
+            style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+        <!-- Status action buttons row: รอดำเนินการ | กำลังล้าง | ล้างเสร็จ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_status_pending"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="รอดำเนินการ"
+                android:textSize="11sp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="@color/status_pending"
+                style="@style/Widget.Material3.Button"/>
+
+            <Button
+                android:id="@+id/btn_status_washing"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="กำลังล้าง"
+                android:textSize="11sp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="@color/status_in_progress"
+                style="@style/Widget.Material3.Button"/>
+
+            <Button
+                android:id="@+id/btn_status_confirm"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="ล้างเสร็จ"
+                android:textSize="11sp"
+                android:backgroundTint="@color/status_completed"
+                style="@style/Widget.Material3.Button"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
